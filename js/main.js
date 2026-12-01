@@ -23,7 +23,7 @@ import {
   playLidaScene9,
   playLidaScene10,
   playNadezhdaScene0,
-  playNadezhdaScene1,  
+  playNadezhdaScene1,
   playNadezhdaScene2,
   playNadezhdaScene3,
   playNadezhdaScene4,
@@ -60,9 +60,7 @@ function startZinaStory() {
                   playScene7(() => {
                     playScene8(() => {
                       playScene9(() => {
-                        playScene10(() => {
-
-                        });
+                        playScene10(() => {});
                       });
                     });
                   });
@@ -85,12 +83,18 @@ function startLidaStory() {
       playLidaScene2(() => {
         playLidaScene3(() => {
           playLidaScene4(() => {
-            playLidaScene5(() => {     // ← добавить
-              playLidaScene6(() => {     // ← добавить
-                playLidaScene7(() => {     // ← добавить
-                  playLidaScene8(() => {     // ← добавить
-                    playLidaScene9(() => {     // ← добавить
-                      playLidaScene10(() => {     // ← добавить
+            playLidaScene5(() => {
+              // ← добавить
+              playLidaScene6(() => {
+                // ← добавить
+                playLidaScene7(() => {
+                  // ← добавить
+                  playLidaScene8(() => {
+                    // ← добавить
+                    playLidaScene9(() => {
+                      // ← добавить
+                      playLidaScene10(() => {
+                        // ← добавить
                         backToMenu();
                       });
                     });
@@ -107,10 +111,14 @@ function startLidaStory() {
 function startNadezhdaStory() {
   playNadezhdaScene0(() => {
     playNadezhdaScene1(() => {
-      playNadezhdaScene2(() => {       // ← сцена 2 «Витебск. Подвал»
-        playNadezhdaScene3(() => {     // ← сцена 3 «Партизанский отряд»
-          playNadezhdaScene4(() => {     // ← добавить
-            playNadezhdaScene5(() => {     // ← добавить
+      playNadezhdaScene2(() => {
+        // ← сцена 2 «Витебск. Подвал»
+        playNadezhdaScene3(() => {
+          // ← сцена 3 «Партизанский отряд»
+          playNadezhdaScene4(() => {
+            // ← добавить
+            playNadezhdaScene5(() => {
+              // ← добавить
               playNadezhdaScene6(() => {
                 playNadezhdaScene7(() => {
                   playNadezhdaScene8(() => {
@@ -121,7 +129,7 @@ function startNadezhdaStory() {
                             backToMenu(); // Финал! Возврат в меню
                           });
                         });
-                     });
+                      });
                     });
                   });
                 });
@@ -134,21 +142,21 @@ function startNadezhdaStory() {
   });
 }
 function startMaratStory() {
-    // playMaratScene0(() => {
-    //   playMaratScene1(() => {
-    //     playMaratScene2(() => {
-    //       playMaratScene3(() => {
-            // playMaratScene4(() => {
-              // playMaratScene5(() => {
-                playMaratScene6(() => {
+  playMaratScene0(() => {
+    playMaratScene1(() => {
+      playMaratScene2(() => {
+        playMaratScene3(() => {
+          playMaratScene4(() => {
+            playMaratScene5(() => {
+              playMaratScene6(() => {
                 backToMenu();
               });
-            // });
-          // });
-  //       });
-  //     });
-  //   });
-  // });
+            });
+          });
+        });
+      });
+    });
+  });
 }
 /* ============================================================
    ИНИЦИАЛИЗАЦИЯ МЕНЮ
