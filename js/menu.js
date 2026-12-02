@@ -3,6 +3,7 @@
    ============================================================ */
 import { clearAll, unlockAudio } from "./utils.js";
 import { stopAllVoices } from "./app.js";
+
 let menuEl = null;
 let exitBtn = null;
 let onStoryStart = null;
@@ -14,21 +15,22 @@ export function initMenu(onStorySelected) {
   });
   onStoryStart = onStorySelected;
 
-  const intro     = document.getElementById("intro");
-  const introBg   = intro.querySelector(".intro__bg");
-  const title     = intro.querySelector(".intro__title");
-  const subtitle  = intro.querySelector(".intro__subtitle");
-  const introBtn  = document.getElementById("introBtn");
+  const intro = document.getElementById("intro");
+  const introBg = intro.querySelector(".intro__bg");
+  const title = intro.querySelector(".intro__title");
+  const subtitle = intro.querySelector(".intro__subtitle");
+  const introBtn = document.getElementById("introBtn");
 
-  const flash     = document.getElementById("flash");
-  menuEl          = document.getElementById("menu");
-  exitBtn         = document.getElementById("exitBtn");
+  const flash = document.getElementById("flash");
+  menuEl = document.getElementById("menu");
+  exitBtn = document.getElementById("exitBtn");
 
-  const cardZina     = document.getElementById("cardZina");
-  const cardLida     = document.getElementById("cardLida");
+  const cardZina = document.getElementById("cardZina");
+  const cardLida = document.getElementById("cardLida");
   const cardNadezhda = document.getElementById("cardNadezhda");
   const cardMarat = document.getElementById("cardMarat");
-  const storyStart   = document.getElementById("storyStart");
+  const cardTihon = document.getElementById("cardTihon"); // <--- ДОБАВЛЕНО
+  const storyStart = document.getElementById("storyStart");
 
   /* ============================================================
      1. ПОЯВЛЕНИЕ ЗАСТАВКИ
@@ -112,32 +114,57 @@ export function initMenu(onStorySelected) {
       onStoryStart && onStoryStart("nadezhda");
     }, 1400);
   });
+
   /* ============================================================
-   КЛИК ПО КАРТОЧКЕ МАРАТА (без титула)
-   ============================================================ */
-cardMarat.addEventListener("click", () => {
-  unlockAudio();
-  if (cardMarat.classList.contains("is-soon")) return;
+     6. КЛИК ПО КАРТОЧКЕ МАРАТА (без титула)
+     ============================================================ */
+  if (cardMarat) {
+    cardMarat.addEventListener("click", () => {
+      unlockAudio();
+      if (cardMarat.classList.contains("is-soon")) return;
 
-  flash.classList.add("is-active");
-  setTimeout(() => menuEl.classList.remove("is-active"), 400);
-  setTimeout(() => flash.classList.remove("is-active"), 1200);
+      flash.classList.add("is-active");
+      setTimeout(() => menuEl.classList.remove("is-active"), 400);
+      setTimeout(() => flash.classList.remove("is-active"), 1200);
 
-  setTimeout(() => {
-    menuEl.style.display = "none";
-    exitBtn.classList.add("is-visible");
-    onStoryStart && onStoryStart("marat");
-  }, 1400);
-});
+      setTimeout(() => {
+        menuEl.style.display = "none";
+        exitBtn.classList.add("is-visible");
+        onStoryStart && onStoryStart("marat");
+      }, 1400);
+    });
+  }
+
+  /* ============================================================
+     7. КЛИК ПО КАРТОЧКЕ ТИХОНА (без титула)  <--- ДОБАВЛЕНО
+     ============================================================ */
+  if (cardTihon) {
+    cardTihon.addEventListener("click", () => {
+      unlockAudio();
+      if (cardTihon.classList.contains("is-soon")) return;
+
+      flash.classList.add("is-active");
+      setTimeout(() => menuEl.classList.remove("is-active"), 400);
+      setTimeout(() => flash.classList.remove("is-active"), 1200);
+
+      setTimeout(() => {
+        menuEl.style.display = "none";
+        exitBtn.classList.add("is-visible");
+        onStoryStart && onStoryStart("tihon");
+      }, 1400);
+    });
+  }
+
   /* ============================================================
      ПАНЕЛЬ «О ПРОЕКТЕ» — получаем элементы
      ============================================================ */
-  const aboutWrap  = document.getElementById("aboutWrap");
-  const brandBtn   = document.getElementById("brandBtn");
+  const aboutWrap = document.getElementById("aboutWrap");
+  const brandBtn = document.getElementById("brandBtn");
   const aboutPanel = document.getElementById("aboutPanel");
-  const menuDim    = document.getElementById("menuDim");
-  const menuGrid   = document.querySelector(".menu__grid");
+  const menuDim = document.getElementById("menuDim");
+  const menuGrid = document.querySelector(".menu__grid");
   const menuFooter = document.querySelector(".menu__footer");
+
   if (aboutWrap && brandBtn && aboutPanel && menuDim) {
     const isTouch = window.matchMedia("(hover: none)").matches;
 
@@ -222,12 +249,12 @@ cardMarat.addEventListener("click", () => {
   }
 
   /* ============================================================
-     7. КНОПКА «МЕНЮ» ВЫХОД
+     8. КНОПКА «МЕНЮ» ВЫХОД
      ============================================================ */
   exitBtn.addEventListener("click", backToMenu);
 
   /* ============================================================
-     8. Esc — возврат в меню (только в игре, а не в меню)
+     9. Esc — возврат в меню (только в игре, а не в меню)
      ============================================================ */
   document.addEventListener("keydown", (e) => {
     if (e.code === "Escape") {

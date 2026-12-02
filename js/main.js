@@ -42,7 +42,17 @@ import {
   playMaratScene4,
   playMaratScene5,
   playMaratScene6,
+  // --- ДОБАВЛЕНЫ ИМПОРТЫ ДЛЯ ТИХОНА ---
+  playTihonScene0,
+  playTihonScene1,
+  playTihonScene2,
+  playTihonScene3,
+  playTihonScene4,
+  playTihonScene5,
+  playTihonScene6,
+  playTihonScene7,
 } from "./app.js";
+
 import { initMenu, backToMenu } from "./menu.js";
 
 /* ============================================================
@@ -84,17 +94,11 @@ function startLidaStory() {
         playLidaScene3(() => {
           playLidaScene4(() => {
             playLidaScene5(() => {
-              // ← добавить
               playLidaScene6(() => {
-                // ← добавить
                 playLidaScene7(() => {
-                  // ← добавить
                   playLidaScene8(() => {
-                    // ← добавить
                     playLidaScene9(() => {
-                      // ← добавить
                       playLidaScene10(() => {
-                        // ← добавить
                         backToMenu();
                       });
                     });
@@ -108,17 +112,17 @@ function startLidaStory() {
     });
   });
 }
+
+/* ============================================================
+   ЗАПУСК ИСТОРИИ «НАДЕЖДА»
+   ============================================================ */
 function startNadezhdaStory() {
   playNadezhdaScene0(() => {
     playNadezhdaScene1(() => {
       playNadezhdaScene2(() => {
-        // ← сцена 2 «Витебск. Подвал»
         playNadezhdaScene3(() => {
-          // ← сцена 3 «Партизанский отряд»
           playNadezhdaScene4(() => {
-            // ← добавить
             playNadezhdaScene5(() => {
-              // ← добавить
               playNadezhdaScene6(() => {
                 playNadezhdaScene7(() => {
                   playNadezhdaScene8(() => {
@@ -141,6 +145,10 @@ function startNadezhdaStory() {
     });
   });
 }
+
+/* ============================================================
+   ЗАПУСК ИСТОРИИ «МАРАТ»
+   ============================================================ */
 function startMaratStory() {
   playMaratScene0(() => {
     playMaratScene1(() => {
@@ -158,6 +166,49 @@ function startMaratStory() {
     });
   });
 }
+
+/* ============================================================
+   ЗАПУСК ИСТОРИИ «ТИХОН» (ИСПРАВЛЕНА ЦЕПОЧКА)
+   ============================================================ */
+function startTihonStory() {
+  // Если хотите, чтобы перед началом показывалось имя "ТИХОН" (как у Зины),
+  // раскомментируйте код ниже и настройте его под себя:
+  /*
+  const storyStart = document.getElementById("storyStart");
+  storyStart.innerHTML = '<div class="story-start__word">ТИХОН</div><div class="story-start__word">БАРАН</div>';
+  storyStart.style.display = "flex";
+  storyStart.classList.add("is-active");
+  
+  setTimeout(() => {
+    storyStart.classList.add("is-gone");
+    setTimeout(() => {
+      storyStart.style.display = "none";
+      // Запускаем сцены
+      runTihonScenes();
+    }, 1000);
+  }, 2000);
+  */
+
+  // Запуск сцен напрямую
+  playTihonScene0(() => {
+    playTihonScene1(() => {
+      playTihonScene2(() => {
+        playTihonScene3(() => {
+          playTihonScene4(() => {
+            playTihonScene5(() => {
+              playTihonScene6(() => {
+                playTihonScene7(() => {
+                  backToMenu(); // Возврат в меню после финала (Дневник)
+                });
+              });
+            });
+          });
+        });
+      });
+    });
+  });
+}
+
 /* ============================================================
    ИНИЦИАЛИЗАЦИЯ МЕНЮ
    ============================================================ */
@@ -166,4 +217,5 @@ initMenu((story) => {
   if (story === "lida") startLidaStory();
   if (story === "nadezhda") startNadezhdaStory();
   if (story === "marat") startMaratStory();
+  if (story === "tihon") startTihonStory(); // <--- ДОБАВЛЕНО!
 });

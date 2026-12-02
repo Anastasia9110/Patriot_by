@@ -6238,7 +6238,6 @@ export function playMaratScene0(onDone) {
   stopAllAmbient(0);
   stopAllVoices();
 
-
   // 1. Появление атрибута (звезды)
   after(300, () => {
     accent.classList.add("is-visible");
@@ -6335,9 +6334,9 @@ export function playMaratScene1(onDone) {
   // Кадр 2
   after(6000, () => {
     bg1.classList.remove("is-active");
-    bg2.classList.add("is-active"); 
+    bg2.classList.add("is-active");
     textEl.textContent = "— Это не красивые. Это война. Иди в дом! Быстрее!";
-    
+
     // Выключаем деревню, включаем звук самолетов
     stopAmbient("marat-village", 1000);
     playOnce("marat-planes", "assets/audio/marat/marat_planes.mp3", 0.8);
@@ -6346,54 +6345,64 @@ export function playMaratScene1(onDone) {
   // Кадр 3
   after(11000, () => {
     bg2.classList.remove("is-active");
-    bg3.classList.add("is-active"); 
-    textEl.textContent = "22 июня 1941 года. Война пришла в каждый дом. В том числе — в дом Марата Казея.";
+    bg3.classList.add("is-active");
+    textEl.textContent =
+      "22 июня 1941 года. Война пришла в каждый дом. В том числе — в дом Марата Казея.";
   });
 
   // Кадр 4 (Ночь) + Показ кнопки
   after(16000, () => {
     bg3.classList.remove("is-active");
     bg4.classList.add("is-active");
-    
+
     textEl.classList.remove("is-visible");
     textEl.classList.add("is-fading");
     inner.classList.remove("is-visible");
-    
+
     btn.textContent = "ПЕРЕЖИТЬ ВОЙНУ";
-    btn.classList.add("is-visible"); 
+    btn.classList.add("is-visible");
   });
 
   // КЛИК ПО КНОПКЕ
-  btn.addEventListener("click", () => {
-    // 1. СРАЗУ прячем кнопку, чтобы она не висела
-    btn.classList.remove("is-visible");
-    
-    // 2. Переход на зиму
-    bg4.classList.remove("is-active");
-    bg5.classList.add("is-active");
+  btn.addEventListener(
+    "click",
+    () => {
+      // 1. СРАЗУ прячем кнопку, чтобы она не висела
+      btn.classList.remove("is-visible");
 
-    // Включаем зимний ветер
-    startAmbient("marat-winter", "assets/audio/marat/marat_winter_wind.mp3", 0.4);
+      // 2. Переход на зиму
+      bg4.classList.remove("is-active");
+      bg5.classList.add("is-active");
 
-    // 3. Показываем текст
-    after(500, () => {
-      textEl.textContent = "«Маму убили немцы... Мне было двенадцать. Я остался один с сестрой. И я знал, что немцам я это не прощу».";
-      inner.classList.add("is-visible");
-      textEl.classList.add("is-visible");
-      textEl.classList.remove("is-fading");
-    });
+      // Включаем зимний ветер
+      startAmbient(
+        "marat-winter",
+        "assets/audio/marat/marat_winter_wind.mp3",
+        0.4,
+      );
 
-    // 4. ТОЛЬКО когда текст закончится (через 10 секунд), показываем новую кнопку
-    after(10000, () => {
-      textEl.classList.remove("is-visible");
-      textEl.classList.add("is-fading");
-      inner.classList.remove("is-visible");
-      
-      // Меняем текст и ПОКАЗЫВАЕМ кнопку
-      btn.textContent = "УЙТИ В ЛЕС";
-      btn.classList.add("is-visible"); // Возвращаем класс видимости
-    });
-  }, { once: true });
+      // 3. Показываем текст
+      after(500, () => {
+        textEl.textContent =
+          "«Маму убили немцы... Мне было двенадцать. Я остался один с сестрой. И я знал, что немцам я это не прощу».";
+        inner.classList.add("is-visible");
+        textEl.classList.add("is-visible");
+        textEl.classList.remove("is-fading");
+      });
+
+      // 4. ТОЛЬКО когда текст закончится (через 10 секунд), показываем новую кнопку
+      after(10000, () => {
+        textEl.classList.remove("is-visible");
+        textEl.classList.add("is-fading");
+        inner.classList.remove("is-visible");
+
+        // Меняем текст и ПОКАЗЫВАЕМ кнопку
+        btn.textContent = "УЙТИ В ЛЕС";
+        btn.classList.add("is-visible"); // Возвращаем класс видимости
+      });
+    },
+    { once: true },
+  );
 
   // Второй клик (выход из сцены)
   setTimeout(() => {
@@ -6401,7 +6410,7 @@ export function playMaratScene1(onDone) {
       if (btn.textContent === "УЙТИ В ЛЕС") {
         btn.classList.remove("is-visible");
         fade.classList.add("is-active");
-        
+
         // Выключаем зимний ветер
         stopAmbient("marat-winter", 1000);
 
@@ -6463,45 +6472,55 @@ export function playMaratScene2(onDone) {
 
   // 1. Начинаем с командира (крупный план) - он говорит
   after(1000, () => {
-    textEl.textContent = "— Марат, мы не берем детей. Тебе тринадцать. Иди в детдом.";
+    textEl.textContent =
+      "— Марат, мы не берем детей. Тебе тринадцать. Иди в детдом.";
     inner.classList.add("is-visible");
     textEl.classList.add("is-visible");
-    commander.style.backgroundImage = 'url("../assets/images/marat/marat-commander-open.jpg")';
+    commander.style.backgroundImage =
+      'url("../assets/images/marat/marat-commander-open.jpg")';
   });
 
   // 2. Марат отвечает (камера на Марата)
   after(6500, () => {
-    commander.style.backgroundImage = 'url("../assets/images/marat/marat-commander-closed.jpg")';
+    commander.style.backgroundImage =
+      'url("../assets/images/marat/marat-commander-closed.jpg")';
     commander.classList.remove("is-active");
-    
+
     boy.classList.add("is-active");
-    textEl.textContent = "— У меня нет дома. И нет детства. Есть только лес. И желание бить врага.";
-    boy.style.backgroundImage = 'url("../assets/images/marat/marat-boy-open.jpg")';
+    textEl.textContent =
+      "— У меня нет дома. И нет детства. Есть только лес. И желание бить врага.";
+    boy.style.backgroundImage =
+      'url("../assets/images/marat/marat-boy-open.jpg")';
   });
 
   // 3. Командир спрашивает (камера на командира)
   after(13000, () => {
-    boy.style.backgroundImage = 'url("../assets/images/marat/marat-boy-closed.jpg")';
+    boy.style.backgroundImage =
+      'url("../assets/images/marat/marat-boy-closed.jpg")';
     boy.classList.remove("is-active");
 
     commander.classList.add("is-active");
     textEl.textContent = "— Ты понимаешь, что в лесу — смерть?";
-    commander.style.backgroundImage = 'url("../assets/images/marat/marat-commander-open.jpg")';
+    commander.style.backgroundImage =
+      'url("../assets/images/marat/marat-commander-open.jpg")';
   });
 
   // 4. Марат отвечает (камера на Марата)
   after(18000, () => {
-    commander.style.backgroundImage = 'url("../assets/images/marat/marat-commander-closed.jpg")';
+    commander.style.backgroundImage =
+      'url("../assets/images/marat/marat-commander-closed.jpg")';
     commander.classList.remove("is-active");
 
     boy.classList.add("is-active");
     textEl.textContent = "— Я понимаю, что в лесу — борьба. А мне это и надо.";
-    boy.style.backgroundImage = 'url("../assets/images/marat/marat-boy-open.jpg")';
+    boy.style.backgroundImage =
+      'url("../assets/images/marat/marat-boy-open.jpg")';
   });
 
   // 5. Пауза (Марат закрывает рот)
   after(24000, () => {
-    boy.style.backgroundImage = 'url("../assets/images/marat/marat-boy-closed.jpg")';
+    boy.style.backgroundImage =
+      'url("../assets/images/marat/marat-boy-closed.jpg")';
     textEl.textContent = "Пауза. Командир смотрит на него. Потом — кивает.";
   });
 
@@ -6510,32 +6529,37 @@ export function playMaratScene2(onDone) {
     textEl.classList.remove("is-visible");
     textEl.classList.add("is-fading");
     inner.classList.remove("is-visible");
-    
-    btn.classList.add("is-visible"); 
+
+    btn.classList.add("is-visible");
   });
 
   // Клик по кнопке (переход на ОБЩИЙ ПЛАН)
-  btn.addEventListener("click", () => {
-    btn.classList.remove("is-visible");
-    
-    boy.classList.remove("is-active");
-    camp.classList.add("is-active"); // Показываем общий план с партизанами
-    
-    stopAmbient("marat-fire", 1000);
-    stopAmbient("marat-wind", 1000);
+  btn.addEventListener(
+    "click",
+    () => {
+      btn.classList.remove("is-visible");
 
-    after(500, () => {
-      textEl.textContent = "Марата зачислили в отряд имени 25-летия Октября. Он стал разведчиком. Ходил в разведку. Участвовал в боях. Изучал оружие.";
-      inner.classList.add("is-visible");
-      textEl.classList.add("is-visible");
-      textEl.classList.remove("is-fading");
-    });
+      boy.classList.remove("is-active");
+      camp.classList.add("is-active"); // Показываем общий план с партизанами
 
-    after(10000, () => {
-      btn.textContent = "ДАЛЬШЕ";
-      btn.classList.add("is-visible");
-    });
-  }, { once: true });
+      stopAmbient("marat-fire", 1000);
+      stopAmbient("marat-wind", 1000);
+
+      after(500, () => {
+        textEl.textContent =
+          "Марата зачислили в отряд имени 25-летия Октября. Он стал разведчиком. Ходил в разведку. Участвовал в боях. Изучал оружие.";
+        inner.classList.add("is-visible");
+        textEl.classList.add("is-visible");
+        textEl.classList.remove("is-fading");
+      });
+
+      after(10000, () => {
+        btn.textContent = "ДАЛЬШЕ";
+        btn.classList.add("is-visible");
+      });
+    },
+    { once: true },
+  );
 
   // Выход из сцены
   setTimeout(() => {
@@ -6543,7 +6567,7 @@ export function playMaratScene2(onDone) {
       if (btn.textContent === "ДАЛЬШЕ") {
         btn.classList.remove("is-visible");
         fade.classList.add("is-active");
-        
+
         setTimeout(() => {
           el.classList.remove("is-active");
           el.remove();
@@ -6616,27 +6640,33 @@ export function playMaratScene3(onDone) {
     textEl.textContent = "— Марат, я боюсь. Тут стреляют. Я хочу к маме.";
     inner.classList.add("is-visible");
     textEl.classList.add("is-visible");
-    ada.style.backgroundImage = 'url("../assets/images/marat/marat3-ada-open.jpg")';
+    ada.style.backgroundImage =
+      'url("../assets/images/marat/marat3-ada-open.jpg")';
   });
 
   // 2. Марат отвечает (в землянке)
   after(6000, () => {
-    ada.style.backgroundImage = 'url("../assets/images/marat/marat3-ada-closed.jpg")';
+    ada.style.backgroundImage =
+      'url("../assets/images/marat/marat3-ada-closed.jpg")';
     ada.classList.remove("is-active");
-    
+
     boy.classList.add("is-active");
-    textEl.textContent = "— Мамы больше нет, Ада. Теперь я твой папа и твоя мама. Поняла? Я тебя не брошу.";
-    boy.style.backgroundImage = 'url("../assets/images/marat/marat3-boy-open.jpg")';
+    textEl.textContent =
+      "— Мамы больше нет, Ада. Теперь я твой папа и твоя мама. Поняла? Я тебя не брошу.";
+    boy.style.backgroundImage =
+      'url("../assets/images/marat/marat3-boy-open.jpg")';
   });
 
   // 3. Общий план
   after(13000, () => {
-    boy.style.backgroundImage = 'url("../assets/images/marat/marat3-boy-closed.jpg")';
+    boy.style.backgroundImage =
+      'url("../assets/images/marat/marat3-boy-closed.jpg")';
     boy.classList.remove("is-active");
-    
+
     dugout.classList.add("is-active");
-    textEl.textContent = "В 1943 году Ада заболела. Марат вынес её на руках из леса.";
-    
+    textEl.textContent =
+      "В 1943 году Ада заболела. Марат вынес её на руках из леса.";
+
     stopAmbient("marat-fire", 1000);
     startAmbient("marat-wind", "assets/audio/marat/marat_wind.mp3", 0.4);
   });
@@ -6645,7 +6675,8 @@ export function playMaratScene3(onDone) {
   after(19000, () => {
     dugout.classList.remove("is-active");
     carry.classList.add("is-active");
-    textEl.textContent = "Он передал её в детский дом в Гомеле. Но сам остался в отряде.";
+    textEl.textContent =
+      "Он передал её в детский дом в Гомеле. Но сам остался в отряде.";
   });
 
   // 5. Диалог в детдоме (Ада) - ИСПОЛЬЗУЕМ НОВЫЕ КАРТИНКИ
@@ -6654,31 +6685,36 @@ export function playMaratScene3(onDone) {
     adaOrphanage.classList.add("is-active"); // Показываем Аду у детдома
     textEl.textContent = "— Марат, а ты придешь за мной?";
     // Включаем открытый рот (у детдома)
-    adaOrphanage.style.backgroundImage = 'url("../assets/images/marat/marat3-ada-orphanage-open.jpg")';
+    adaOrphanage.style.backgroundImage =
+      'url("../assets/images/marat/marat3-ada-orphanage-open.jpg")';
   });
 
   // 6. Диалог в детдоме (Марат) - ИСПОЛЬЗУЕМ НОВЫЕ КАРТИНКИ
   after(30000, () => {
     // Возвращаем Аде закрытый рот (можно использовать базовый или сделать отдельный)
-    adaOrphanage.style.backgroundImage = 'url("../assets/images/marat/marat3-ada-orphanage-closed.jpg")';
+    adaOrphanage.style.backgroundImage =
+      'url("../assets/images/marat/marat3-ada-orphanage-closed.jpg")';
     adaOrphanage.classList.remove("is-active");
 
     boyOrphanage.classList.add("is-active"); // Показываем Марата у детдома
     textEl.textContent = "— Я приду. Я всегда приду. Обещаю.";
-    boyOrphanage.style.backgroundImage = 'url("../assets/images/marat/marat3-boy-orphanage-open.jpg")';
+    boyOrphanage.style.backgroundImage =
+      'url("../assets/images/marat/marat3-boy-orphanage-open.jpg")';
   });
 
   // 7. Финал (прощание)
   after(35000, () => {
-    boyOrphanage.style.backgroundImage = 'url("../assets/images/marat/marat3-boy-orphanage-closed.jpg")';
+    boyOrphanage.style.backgroundImage =
+      'url("../assets/images/marat/marat3-boy-orphanage-closed.jpg")';
     boyOrphanage.classList.remove("is-active");
 
     orphanage.classList.add("is-active"); // Показываем общий план детдома
-    
+
     stopAmbient("marat-wind", 1000);
     startAmbient("marat-sad", "assets/audio/marat/marat_sad.mp3", 0.5);
 
-    textEl.textContent = "Марат уходит. Оборачивается. Ада машет ему вслед. Это их последняя встреча.";
+    textEl.textContent =
+      "Марат уходит. Оборачивается. Ада машет ему вслед. Это их последняя встреча.";
   });
 
   // Показ кнопки
@@ -6686,23 +6722,27 @@ export function playMaratScene3(onDone) {
     textEl.classList.remove("is-visible");
     textEl.classList.add("is-fading");
     inner.classList.remove("is-visible");
-    
-    btn.classList.add("is-visible"); 
+
+    btn.classList.add("is-visible");
   });
 
   // Клик по кнопке
-  btn.addEventListener("click", () => {
-    btn.classList.remove("is-visible");
-    fade.classList.add("is-active");
-    
-    stopAmbient("marat-sad", 1000);
+  btn.addEventListener(
+    "click",
+    () => {
+      btn.classList.remove("is-visible");
+      fade.classList.add("is-active");
 
-    setTimeout(() => {
-      el.classList.remove("is-active");
-      el.remove();
-      if (onDone) onDone();
-    }, 2000);
-  }, { once: true });
+      stopAmbient("marat-sad", 1000);
+
+      setTimeout(() => {
+        el.classList.remove("is-active");
+        el.remove();
+        if (onDone) onDone();
+      }, 2000);
+    },
+    { once: true },
+  );
 }
 /* ============================================================
    СЦЕНА 4 МАРАТА — НАЗАД В ЛЕС (МОНОЛОГ)
@@ -6771,25 +6811,29 @@ export function playMaratScene4(onDone) {
     textEl.classList.remove("is-visible");
     textEl.classList.add("is-fading");
     inner.classList.remove("is-visible");
-    
-    btn.classList.add("is-visible"); 
+
+    btn.classList.add("is-visible");
   });
 
   // Клик по кнопке
-  btn.addEventListener("click", () => {
-    btn.classList.remove("is-visible");
-    fade.classList.add("is-active");
-    
-    // Выключаем звуки
-    stopAmbient("marat-wind", 1000);
-    stopAmbient("marat-steps", 1000);
+  btn.addEventListener(
+    "click",
+    () => {
+      btn.classList.remove("is-visible");
+      fade.classList.add("is-active");
 
-    setTimeout(() => {
-      el.classList.remove("is-active");
-      el.remove();
-      if (onDone) onDone();
-    }, 2000);
-  }, { once: true });
+      // Выключаем звуки
+      stopAmbient("marat-wind", 1000);
+      stopAmbient("marat-steps", 1000);
+
+      setTimeout(() => {
+        el.classList.remove("is-active");
+        el.remove();
+        if (onDone) onDone();
+      }, 2000);
+    },
+    { once: true },
+  );
 }
 /* ============================================================
    СЦЕНА 5 МАРАТА — ДЕРЕВНЯ. ЗАДАНИЕ (С ДИАЛОГОМ)
@@ -6843,7 +6887,8 @@ export function playMaratScene5(onDone) {
 
   // 1. Идут по деревне
   after(1000, () => {
-    textEl.textContent = "Май 1944 года. Разведка. Проверка связи с местными. Они не знали, что деревня окружена.";
+    textEl.textContent =
+      "Май 1944 года. Разведка. Проверка связи с местными. Они не знали, что деревня окружена.";
     inner.classList.add("is-visible");
     textEl.classList.add("is-visible");
   });
@@ -6853,35 +6898,40 @@ export function playMaratScene5(onDone) {
     village.classList.remove("is-active");
     house.classList.add("is-active");
     larin.classList.add("is-active");
-    
+
     textEl.textContent = "— Заходим к связному. Проверяем. Выходим. Без шума.";
-    
+
     // Открываем рот Ларину
-    larin.style.backgroundImage = 'url("../assets/images/marat/marat5-larin-open.jpg")';
+    larin.style.backgroundImage =
+      'url("../assets/images/marat/marat5-larin-open.jpg")';
   });
 
   // 3. Марат отвечает (камера на Марата)
   after(12000, () => {
-    larin.style.backgroundImage = 'url("../assets/images/marat/marat5-larin-closed.jpg")';
+    larin.style.backgroundImage =
+      'url("../assets/images/marat/marat5-larin-closed.jpg")';
     larin.classList.remove("is-active");
 
     boy.classList.add("is-active");
     textEl.textContent = "— Понял.";
-    boy.style.backgroundImage = 'url("../assets/images/marat/marat5-boy-open.jpg")';
+    boy.style.backgroundImage =
+      'url("../assets/images/marat/marat5-boy-open.jpg")';
   });
 
   // 4. Засада!
   after(16000, () => {
-    boy.style.backgroundImage = 'url("../assets/images/marat/marat5-boy-closed.jpg")';
+    boy.style.backgroundImage =
+      'url("../assets/images/marat/marat5-boy-closed.jpg")';
     boy.classList.remove("is-active");
-    
+
     house.classList.remove("is-active");
     ambush.classList.add("is-active");
-    
+
     playOnce("marat-dog", "assets/audio/marat/marat_dog.mp3", 0.8);
     stopAmbient("marat-wind", 500);
 
-    textEl.textContent = "Резко — собачий лай. Немецкая речь. — Засада! В овраг! Марат, пригнись!";
+    textEl.textContent =
+      "Резко — собачий лай. Немецкая речь. — Засада! В овраг! Марат, пригнись!";
   });
 
   // Показ кнопки
@@ -6889,21 +6939,25 @@ export function playMaratScene5(onDone) {
     textEl.classList.remove("is-visible");
     textEl.classList.add("is-fading");
     inner.classList.remove("is-visible");
-    
-    btn.classList.add("is-visible"); 
+
+    btn.classList.add("is-visible");
   });
 
   // Клик по кнопке
-  btn.addEventListener("click", () => {
-    btn.classList.remove("is-visible");
-    fade.classList.add("is-active");
-    
-    setTimeout(() => {
-      el.classList.remove("is-active");
-      el.remove();
-      if (onDone) onDone();
-    }, 2000);
-  }, { once: true });
+  btn.addEventListener(
+    "click",
+    () => {
+      btn.classList.remove("is-visible");
+      fade.classList.add("is-active");
+
+      setTimeout(() => {
+        el.classList.remove("is-active");
+        el.remove();
+        if (onDone) onDone();
+      }, 2000);
+    },
+    { once: true },
+  );
 }
 /* ============================================================
    СЦЕНА 6 МАРАТА — БОЙ. ОДИН + ФИНАЛ (КАК У НАДЕЖДЫ)
@@ -6970,7 +7024,8 @@ export function playMaratScene6(onDone) {
   startAmbient("marat-battle", "assets/audio/marat/marat_battle.mp3", 0.3);
 
   after(1000, () => {
-    textEl.textContent = "Ларин погиб. Марат остался один. Он был ранен в руку. Истекал кровью. Но продолжал стрелять.";
+    textEl.textContent =
+      "Ларин погиб. Марат остался один. Он был ранен в руку. Истекал кровью. Но продолжал стрелять.";
     inner.classList.add("is-visible");
     textEl.classList.add("is-visible");
   });
@@ -6996,12 +7051,12 @@ export function playMaratScene6(onDone) {
     } else if (clickCount === 3) {
       textEl.textContent = "«Патроны… Последний магазин…»";
       btnShoot.classList.remove("is-visible");
-      
+
       after(3000, () => {
         faceWounded.classList.remove("is-active");
         faceGrenade.classList.add("is-active");
         textEl.textContent = "Немец: «Рус! Сдавайся! Живым будешь!»";
-        
+
         after(4000, () => {
           textEl.textContent = "Марат: «Я не рус. Я — белорус. И я не сдаюсь».";
           btnBlow.classList.add("is-visible");
@@ -7011,37 +7066,567 @@ export function playMaratScene6(onDone) {
   });
 
   // ВЗРЫВ И ПЕРЕХОД К ФИНАЛУ
-  btnBlow.addEventListener("click", () => {
-    btnBlow.classList.remove("is-visible");
-    flash.classList.add("is-active"); // Белая вспышка
-    playOnce("marat-explosion", "assets/audio/marat/marat_explosion.mp3", 1.0);
-    stopAmbient("marat-battle", 500);
+  btnBlow.addEventListener(
+    "click",
+    () => {
+      btnBlow.classList.remove("is-visible");
+      flash.classList.add("is-active"); // Белая вспышка
+      playOnce(
+        "marat-explosion",
+        "assets/audio/marat/marat_explosion.mp3",
+        1.0,
+      );
+      stopAmbient("marat-battle", 500);
 
-    setTimeout(() => {
-      faceGrenade.classList.remove("is-active");
-      textEl.classList.remove("is-visible");
-      inner.classList.remove("is-visible");
-    }, 1000);
+      setTimeout(() => {
+        faceGrenade.classList.remove("is-active");
+        textEl.classList.remove("is-visible");
+        inner.classList.remove("is-visible");
+      }, 1000);
 
-    // Через 2 секунды показываем финальный экран
-    after(2000, () => {
-      finalBox.classList.add("is-active");
-      typeText(finalDesc, "Герой Советского Союза.\nПосмертно.\nЕму было четырнадцать. Он не сдался.", 60, () => {
-        after(2000, () => {
-          finalBtn.classList.add("is-visible");
-        });
+      // Через 2 секунды показываем финальный экран
+      after(2000, () => {
+        finalBox.classList.add("is-active");
+        typeText(
+          finalDesc,
+          "Герой Советского Союза.\nПосмертно.\nЕму было четырнадцать. Он не сдался.",
+          60,
+          () => {
+            after(2000, () => {
+              finalBtn.classList.add("is-visible");
+            });
+          },
+        );
       });
-    });
-  }, { once: true });
+    },
+    { once: true },
+  );
 
   // КНОПКА "ПОМНИТЬ" (возврат в меню)
-  finalBtn.addEventListener("click", () => {
-    finalBtn.classList.remove("is-visible");
-    fade.classList.add("is-active");
+  finalBtn.addEventListener(
+    "click",
+    () => {
+      finalBtn.classList.remove("is-visible");
+      fade.classList.add("is-active");
+      setTimeout(() => {
+        el.classList.remove("is-active");
+        el.remove();
+        if (onDone) onDone(); // Возврат в меню
+      }, 2000);
+    },
+    { once: true },
+  );
+}
+/* ============================================================
+   ТИХОН — СЦЕНА 0. ПОДВАЛ. ТИПОГРАФИЯ
+   ============================================================ */
+export function playTihonScene0(callback) {
+  const scene = document.createElement("div");
+  scene.className = "scene scene--tihon-basement";
+
+  const layers = ["cap", "press", "hands"].map((cls) => {
+    const el = document.createElement("div");
+    el.className = `tihon-basement__layer tihon-basement__layer--${cls}`;
+    scene.appendChild(el);
+    return el;
+  });
+
+  const sub = document.createElement("div");
+  sub.className = "tihon-subtitle";
+  scene.appendChild(sub);
+
+  const btn = document.createElement("button");
+  btn.className = "tihon-basement__btn";
+  btn.textContent = "ВЗЯТЬ ЛИСТОВКИ";
+  scene.appendChild(btn);
+  document.getElementById("app").appendChild(scene);
+
+  setTimeout(() => scene.classList.add("is-active"), 50);
+
+  layers[0].classList.add("is-active");
+
+  setTimeout(() => {
+    typeText(sub, "1941 год. Байки. Немцы пришли.", 50, () => {
+      setTimeout(() => {
+        layers[0].classList.remove("is-active");
+        layers[1].classList.add("is-active");
+        typeText(sub, "Отец печатает листовки в подвале.", 50, () => {
+          setTimeout(() => {
+            layers[1].classList.remove("is-active");
+            layers[2].classList.add("is-active");
+            typeText(sub, "Тихон помогает. Ему девять.", 50, () => {
+              btn.classList.add("is-visible");
+            });
+          }, 2000);
+        });
+      }, 2000);
+    });
+  }, 500);
+
+  btn.onclick = () => {
+    scene.classList.remove("is-active");
     setTimeout(() => {
-      el.classList.remove("is-active");
-      el.remove();
-      if (onDone) onDone(); // Возврат в меню
+      if (scene.parentNode) scene.parentNode.removeChild(scene);
+      callback();
     }, 2000);
-  }, { once: true });
+  };
+}
+
+/* ============================================================
+   ТИХОН — СЦЕНА 1. ПРОВАЛ. МАТЬ
+   ============================================================ */
+export function playTihonScene1(callback) {
+  const scene = document.createElement("div");
+  scene.className = "scene scene--tihon-mother";
+
+  const layers = ["soldiers", "mother", "sisters"].map((cls) => {
+    const el = document.createElement("div");
+    el.className = `tihon-mother__layer tihon-mother__layer--${cls}`;
+    scene.appendChild(el);
+    return el;
+  });
+
+  const sub = document.createElement("div");
+  sub.className = "tihon-subtitle";
+  scene.appendChild(sub);
+
+  const btn = document.createElement("button");
+  btn.className = "tihon-mother__btn";
+  btn.textContent = "УЙТИ В ЛЕС";
+  scene.appendChild(btn);
+  document.getElementById("app").appendChild(scene);
+
+  setTimeout(() => scene.classList.add("is-active"), 50);
+
+  layers[0].classList.add("is-active");
+
+  setTimeout(() => {
+    typeText(sub, "1943 год. Типографию раскрыли.", 50, () => {
+      setTimeout(() => {
+        layers[0].classList.remove("is-active");
+        layers[1].classList.add("is-active");
+        typeText(sub, "Мать угнали в Германию.", 50, () => {
+          setTimeout(() => {
+            layers[1].classList.remove("is-active");
+            layers[2].classList.add("is-active");
+            typeText(sub, "Сёстры...", 50, () => {
+              btn.classList.add("is-visible");
+            });
+          }, 2000);
+        });
+      }, 2000);
+    });
+  }, 500);
+
+  btn.onclick = () => {
+    scene.classList.remove("is-active");
+    setTimeout(() => {
+      if (scene.parentNode) scene.parentNode.removeChild(scene);
+      callback();
+    }, 2000);
+  };
+}
+
+/* ============================================================
+   ТИХОН — СЦЕНА 2. ОТРЯД
+   ============================================================ */
+export function playTihonScene2(callback) {
+  const scene = document.createElement("div");
+  scene.className = "scene scene--tihon-camp";
+
+  const layers = ["camp", "commander", "tihon", "forest"].map((cls) => {
+    const el = document.createElement("div");
+    el.className = `tihon-camp__layer tihon-camp__layer--${cls}`;
+    scene.appendChild(el);
+    return el;
+  });
+
+  const sub = document.createElement("div");
+  sub.className = "tihon-subtitle";
+  scene.appendChild(sub);
+
+  const btn = document.createElement("button");
+  btn.className = "tihon-camp__btn";
+  btn.textContent = "ВЗЯТЬ ЗАДАНИЕ";
+  scene.appendChild(btn);
+  document.getElementById("app").appendChild(scene);
+
+  setTimeout(() => scene.classList.add("is-active"), 50);
+
+  layers[0].classList.add("is-active");
+
+  setTimeout(() => {
+    typeText(sub, "Отряд имени Кирова.", 50, () => {
+      setTimeout(() => {
+        layers[0].classList.remove("is-active");
+        layers[1].classList.add("is-active");
+        typeText(sub, "Он стал связным.", 50, () => {
+          setTimeout(() => {
+            layers[1].classList.remove("is-active");
+            layers[2].classList.add("is-active");
+            typeText(sub, "Носил донесения через деревни...", 50, () => {
+              setTimeout(() => {
+                layers[2].classList.remove("is-active");
+                layers[3].classList.add("is-active");
+                typeText(
+                  sub,
+                  "Его не замечали. Мальчишка. Что с него взять.",
+                  50,
+                  () => {
+                    btn.classList.add("is-visible");
+                  },
+                );
+              }, 2000);
+            });
+          }, 2000);
+        });
+      }, 2000);
+    });
+  }, 500);
+
+  btn.onclick = () => {
+    scene.classList.remove("is-active");
+    setTimeout(() => {
+      if (scene.parentNode) scene.parentNode.removeChild(scene);
+      callback();
+    }, 2000);
+  };
+}
+
+/* ============================================================
+   ТИХОН — СЦЕНА 3. ВОЗВРАЩЕНИЕ
+   ============================================================ */
+export function playTihonScene3(callback) {
+  const scene = document.createElement("div");
+  scene.className = "scene scene--tihon-village";
+
+  const layers = ["walk", "house", "tracks", "fence"].map((cls) => {
+    const el = document.createElement("div");
+    el.className = `tihon-village__layer tihon-village__layer--${cls}`;
+    scene.appendChild(el);
+    return el;
+  });
+
+  const sub = document.createElement("div");
+  sub.className = "tihon-subtitle";
+  scene.appendChild(sub);
+
+  const btn = document.createElement("button");
+  btn.className = "tihon-village__btn";
+  btn.textContent = "ОСТАТЬСЯ";
+  scene.appendChild(btn);
+  document.getElementById("app").appendChild(scene);
+
+  setTimeout(() => scene.classList.add("is-active"), 50);
+
+  layers[0].classList.add("is-active");
+
+  setTimeout(() => {
+    typeText(sub, "21 января 1944 года. Тихон вернулся в Байки.", 50, () => {
+      setTimeout(() => {
+        layers[0].classList.remove("is-active");
+        layers[1].classList.add("is-active");
+        typeText(sub, "Он пришёл за продуктами для отряда.", 50, () => {
+          setTimeout(() => {
+            layers[1].classList.remove("is-active");
+            layers[2].classList.add("is-active");
+            typeText(sub, "Но на дороге — следы гусениц.", 50, () => {
+              setTimeout(() => {
+                layers[2].classList.remove("is-active");
+                layers[3].classList.add("is-active");
+                typeText(sub, "На рассвете пришли каратели.", 50, () => {
+                  btn.classList.add("is-visible");
+                });
+              }, 2000);
+            });
+          }, 2000);
+        });
+      }, 2000);
+    });
+  }, 500);
+
+  btn.onclick = () => {
+    scene.classList.remove("is-active");
+    setTimeout(() => {
+      if (scene.parentNode) scene.parentNode.removeChild(scene);
+      callback();
+    }, 2000);
+  };
+}
+
+/* ============================================================
+   ТИХОН — СЦЕНА 4. ЯМА
+   ============================================================ */
+export function playTihonScene4(callback) {
+  const scene = document.createElement("div");
+  scene.className = "scene scene--tihon-pit";
+
+  const layers = ["village", "pit", "family", "officer", "end"].map((cls) => {
+    const el = document.createElement("div");
+    el.className = `tihon-pit__layer tihon-pit__layer--${cls}`;
+    scene.appendChild(el);
+    return el;
+  });
+
+  const sub = document.createElement("div");
+  sub.className = "tihon-subtitle";
+  scene.appendChild(sub);
+
+  const btn = document.createElement("button");
+  btn.className = "tihon-pit__btn";
+  btn.textContent = "СМОТРЕТЬ";
+  scene.appendChild(btn);
+  document.getElementById("app").appendChild(scene);
+
+  setTimeout(() => scene.classList.add("is-active"), 50);
+
+  layers[0].classList.add("is-active");
+
+  setTimeout(() => {
+    typeText(sub, "957 человек. Женщины. Старики. Дети.", 50, () => {
+      setTimeout(() => {
+        layers[0].classList.remove("is-active");
+        layers[1].classList.add("is-active");
+        typeText(
+          sub,
+          "Сестры Тихона — Женя и Нина — погибли в тот день.",
+          50,
+          () => {
+            setTimeout(() => {
+              layers[1].classList.remove("is-active");
+              layers[2].classList.add("is-active");
+              typeText(sub, "Его оставили.", 50, () => {
+                setTimeout(() => {
+                  layers[2].classList.remove("is-active");
+                  layers[3].classList.add("is-active");
+                  typeText(
+                    sub,
+                    "Офицер сказал: «Ты покажешь нам дорогу к партизанам. За это — жизнь».",
+                    50,
+                    () => {
+                      setTimeout(() => {
+                        layers[3].classList.remove("is-active");
+                        layers[4].classList.add("is-active");
+                        typeText(sub, "Тихон согласился.", 50, () => {
+                          btn.classList.add("is-visible");
+                        });
+                      }, 3000);
+                    },
+                  );
+                }, 2000);
+              });
+            }, 2000);
+          },
+        );
+      }, 2000);
+    });
+  }, 500);
+
+  btn.onclick = () => {
+    scene.classList.remove("is-active");
+    setTimeout(() => {
+      if (scene.parentNode) scene.parentNode.removeChild(scene);
+      callback();
+    }, 2000);
+  };
+}
+
+/* ============================================================
+   ТИХОН — СЦЕНА 5. РАЗВИЛКА
+   ============================================================ */
+export function playTihonScene5(callback) {
+  const scene = document.createElement("div");
+  scene.className = "scene scene--tihon-road";
+
+  const layers = ["front", "left", "right", "face", "turn"].map((cls) => {
+    const el = document.createElement("div");
+    el.className = `tihon-road__layer tihon-road__layer--${cls}`;
+    scene.appendChild(el);
+    return el;
+  });
+
+  const sub = document.createElement("div");
+  sub.className = "tihon-subtitle";
+  scene.appendChild(sub);
+
+  const btn = document.createElement("button");
+  btn.className = "tihon-road__btn";
+  btn.textContent = "ПОВЕРНУТЬ";
+  scene.appendChild(btn);
+  document.getElementById("app").appendChild(scene);
+
+  setTimeout(() => scene.classList.add("is-active"), 50);
+
+  layers[0].classList.add("is-active");
+
+  setTimeout(() => {
+    typeText(sub, "Он знал дорогу. Вон там — свои.", 50, () => {
+      setTimeout(() => {
+        layers[0].classList.remove("is-active");
+        layers[1].classList.add("is-active");
+        typeText(
+          sub,
+          "А там — болото. Оно не замерзает. Даже зимой.",
+          50,
+          () => {
+            setTimeout(() => {
+              layers[1].classList.remove("is-active");
+              layers[2].classList.add("is-active");
+              typeText(sub, "Сам погибну. Но и вас загублю.", 50, () => {
+                setTimeout(() => {
+                  layers[2].classList.remove("is-active");
+                  layers[3].classList.add("is-active");
+                  layers[4].classList.add("is-active"); // Поворот
+                  typeText(sub, "Он выбрал болото.", 50, () => {
+                    btn.classList.add("is-visible");
+                  });
+                }, 2000);
+              });
+            }, 2000);
+          },
+        );
+      }, 2000);
+    });
+  }, 500);
+
+  btn.onclick = () => {
+    scene.classList.remove("is-active");
+    setTimeout(() => {
+      if (scene.parentNode) scene.parentNode.removeChild(scene);
+      callback();
+    }, 2000);
+  };
+}
+
+/* ============================================================
+   ТИХОН — СЦЕНА 6. БОЛОТО
+   ============================================================ */
+export function playTihonScene6(callback) {
+  const scene = document.createElement("div");
+  scene.className = "scene scene--tihon-swamp";
+
+  const layers = ["walk", "sinking", "calm", "gun"].map((cls) => {
+    const el = document.createElement("div");
+    el.className = `tihon-swamp__layer tihon-swamp__layer--${cls}`;
+    scene.appendChild(el);
+    return el;
+  });
+
+  const sub = document.createElement("div");
+  sub.className = "tihon-subtitle";
+  scene.appendChild(sub);
+
+  const btn = document.createElement("button");
+  btn.className = "tihon-swamp__btn";
+  btn.textContent = "ПОСЛЕДНИЙ ВЗГЛЯД";
+  scene.appendChild(btn);
+  document.getElementById("app").appendChild(scene);
+
+  setTimeout(() => scene.classList.add("is-active"), 50);
+
+  layers[0].classList.add("is-active");
+
+  setTimeout(() => {
+    typeText(sub, "Он завёл их в Ружанскую пущу.", 50, () => {
+      setTimeout(() => {
+        layers[0].classList.remove("is-active");
+        layers[1].classList.add("is-active");
+        typeText(
+          sub,
+          "Болота, которые не замерзают даже в лютый мороз.",
+          50,
+          () => {
+            setTimeout(() => {
+              layers[1].classList.remove("is-active");
+              layers[2].classList.add("is-active");
+              typeText(sub, "Не все немцы выбрались оттуда.", 50, () => {
+                setTimeout(() => {
+                  layers[2].classList.remove("is-active");
+                  layers[3].classList.add("is-active");
+                  typeText(
+                    sub,
+                    "Тихона застрелили на месте. Ему было 11 лет.",
+                    50,
+                    () => {
+                      btn.classList.add("is-visible");
+                    },
+                  );
+                }, 2000);
+              });
+            }, 2000);
+          },
+        );
+      }, 2000);
+    });
+  }, 500);
+
+  btn.onclick = () => {
+    const flash = document.createElement("div");
+    flash.style.cssText =
+      "position:absolute;inset:0;background:#fff;z-index:99;opacity:1;transition:opacity 0.5s ease;pointer-events:none;";
+    scene.appendChild(flash);
+    setTimeout(() => {
+      flash.style.opacity = "0";
+    }, 100);
+
+    scene.classList.remove("is-active");
+    setTimeout(() => {
+      if (scene.parentNode) scene.parentNode.removeChild(scene);
+      callback();
+    }, 2000);
+  };
+}
+
+/* ============================================================
+   ТИХОН — СЦЕНА 7. ДНЕВНИК
+   ============================================================ */
+export function playTihonScene7(callback) {
+  const scene = document.createElement("div");
+  scene.className = "scene scene--tihon-diary";
+
+  const layerBook = document.createElement("div");
+  layerBook.className = "tihon-diary__layer tihon-diary__layer--book";
+
+  const layerFace = document.createElement("div");
+  layerFace.className = "tihon-diary__layer tihon-diary__layer--face";
+
+  const whiteScreen = document.createElement("div");
+  whiteScreen.className = "tihon-diary__white";
+
+  const credits = document.createElement("div");
+  credits.className = "tihon-diary__credits";
+  credits.innerHTML = `После войны нашли дневник немецкого солдата.<br><br>Он выжил в том болоте.<br><br>Он написал:<br><br><i>«Мы никогда не победим русских, потому что дети у них сражаются как герои»</i>`;
+
+  const btn = document.createElement("button");
+  btn.className = "tihon-diary__btn";
+  btn.textContent = "В МЕНЮ";
+
+  whiteScreen.appendChild(credits);
+  whiteScreen.appendChild(btn);
+
+  scene.appendChild(layerBook);
+  scene.appendChild(layerFace);
+  scene.appendChild(whiteScreen);
+  document.getElementById("app").appendChild(scene);
+
+  setTimeout(() => scene.classList.add("is-active"), 50);
+
+  layerBook.classList.add("is-active");
+  setTimeout(() => {
+    layerBook.classList.remove("is-active");
+    layerFace.classList.add("is-active");
+  }, 5000);
+
+  setTimeout(() => {
+    whiteScreen.classList.add("is-active");
+    btn.classList.add("is-visible");
+  }, 9000);
+
+  btn.onclick = () => {
+    scene.classList.remove("is-active");
+    setTimeout(() => {
+      if (scene.parentNode) scene.parentNode.removeChild(scene);
+      callback();
+    }, 2000);
+  };
 }

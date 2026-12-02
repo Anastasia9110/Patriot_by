@@ -35,7 +35,6 @@
     <div class="flash" id="flash"></div>
 
     <!-- МЕНЮ ВЫБОРА ИСТОРИЙ -->
-    <!-- МЕНЮ ВЫБОРА ИСТОРИЙ -->
     <section class="menu" id="menu">
       <!-- Затемнение фона (отдельно от about-wrap) -->
       <div class="menu__dim" id="menuDim"></div>
@@ -121,6 +120,7 @@
           <div class="card__name">ЛИДА ВАШКЕВИЧ</div>
           <div class="card__years">1932–1989</div>
         </button>
+
         <button
           class="card is-available"
           id="cardNadezhda"
@@ -136,15 +136,31 @@
           <div class="card__name">НАДЕЖДА БОГДАНОВА</div>
           <div class="card__years">1931–1991</div>
         </button>
-    <button class="card is-available" id="cardMarat" data-story="marat">
-      <div
-        class="card__photo"
-        style="background-image: url('assets/images/menu/card-marat.jpg')"
-      ></div>
-      <div class="card__line"></div>
-      <div class="card__name">МАРАТ КАЗЕЙ</div>
-      <div class="card__years">1929–1944</div>
-    </button>
+
+        <button class="card is-available" id="cardMarat" data-story="marat">
+          <div
+            class="card__photo"
+            style="
+              background-image: url(&quot;assets/images/menu/card-marat.jpg&quot;);
+            "
+          ></div>
+          <div class="card__line"></div>
+          <div class="card__name">МАРАТ КАЗЕЙ</div>
+          <div class="card__years">1929–1944</div>
+        </button>
+
+        <!-- НОВАЯ КАРТОЧКА ТИХОНА -->
+        <button class="card is-available" id="cardTihon" data-story="tihon">
+          <div
+            class="card__photo"
+            style="
+              background-image: url(&quot;assets/images/menu/card-tixon.webp&quot;);
+            "
+          ></div>
+          <div class="card__line"></div>
+          <div class="card__name">ТИХОН БАРАН</div>
+          <div class="card__years">1933–1944</div>
+        </button>
       </div>
       <footer class="menu__footer">
         <p>Сохраним память вместе</p>
