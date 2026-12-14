@@ -44,16 +44,17 @@ export function runPreloader(onDone) {
    ГОЛОСА
    ============================================================ */
 const activeVoices = new Set();
+let epoch = 0; // меняется при выходе в меню
 
 async function playVoiceSmart(baseName, volume = 1.0) {
   if (!soundOn) return null;
-
-  // 👇 ВОТ ЗДЕСЬ ДОБАВИЛ .wav
+  const myEpoch = epoch;
   const formats = [".m4a", ".mp3", ".wav"];
 
   for (const fmt of formats) {
     const url = `assets/audio/${baseName}${fmt}`;
     const buffer = await loadAudioBuffer(url);
+    if (myEpoch !== epoch) return null; // вышли в меню
     if (buffer) {
       const handle = playAudioBuffer(buffer, volume, false);
       if (handle) {
@@ -69,17 +70,17 @@ async function playVoiceSmart(baseName, volume = 1.0) {
 
 async function playVoice(src, volume = 1.0) {
   if (!soundOn) return null;
+  const myEpoch = epoch;
   let cleanSrc = src
     .replace(/\.mp3$/, "")
     .replace(/\.m4a$/, "")
     .replace(/\.wav$/, "");
-
-  // 👇 ВОТ ЗДЕСЬ ТОЖЕ ДОБАВИЛ .wav
   const extensions = [".m4a", ".mp3", ".wav"];
 
   for (const ext of extensions) {
     const url = cleanSrc + ext;
     const buffer = await loadAudioBuffer(url);
+    if (myEpoch !== epoch) return null;
     if (buffer) {
       const handle = playAudioBuffer(buffer, volume, false);
       if (handle) {
@@ -94,6 +95,7 @@ async function playVoice(src, volume = 1.0) {
 }
 
 export function stopAllVoices() {
+  epoch++; // отменяет всё, что ещё грузится
   activeVoices.forEach((h) => {
     try {
       h.source.stop();
@@ -4310,7 +4312,15 @@ function getAudioDuration(src) {
   });
 }
 
-const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+const wait = (ms) => {
+  const e = epoch;
+  return new Promise((resolve, reject) =>
+    setTimeout(
+      () => (e === epoch ? resolve() : reject(new Error("aborted"))),
+      ms,
+    ),
+  );
+};
 
 export async function playNadezhdaScene1(onDone) {
   const el = buildNadezhdaTrain();
@@ -7117,59 +7127,97 @@ export function playMaratScene6(onDone) {
     { once: true },
   );
 }
-/* ============================================================
-   ТИХОН — СЦЕНА 0. ПОДВАЛ. ТИПОГРАФИЯ
-   ============================================================ */
-export function playTihonScene0(callback) {
-  const scene = document.createElement("div");
-  scene.className = "scene scene--tihon-basement";
+function buildTihonName() {
+  const el = document.createElement("section");
+  el.className = "scene scene--tihon-name";
+  el.innerHTML = `
+    <img class="tihon-name__accent" id="tihonNameCap"
+         src="assets/images/TiXON/00.webp" alt="">
+    <div class="tihon-name__word" id="tihonNameWord">
+      <span>Т</span><span>И</span><span>Х</span><span>О</span><span>Н</span>
+    </div>
+    <div class="tihon-name__fade" id="tihonNameFade"></div>
+  `;
+  return el;
+}
 
-  const layers = ["cap", "press", "hands"].map((cls) => {
-    const el = document.createElement("div");
-    el.className = `tihon-basement__layer tihon-basement__layer--${cls}`;
-    scene.appendChild(el);
-    return el;
+export function playTihonIntro(onDone) {
+  const el = buildTihonName();
+  app.appendChild(el);
+  void el.offsetWidth;
+  el.classList.add("is-active");
+
+  const cap = el.querySelector("#tihonNameCap");
+  const letters = el.querySelectorAll("#tihonNameWord span");
+  const fade = el.querySelector("#tihonNameFade");
+
+  after(300, () => cap.classList.add("is-visible"));
+  letters.forEach((l, i) => after(1200 + i * 350, () => l.classList.add("is-visible")));
+  after(6000, () => fade.classList.add("is-active"));
+  after(8000, () => {
+    el.classList.remove("is-active");
+    setTimeout(() => { el.remove(); onDone && onDone(); }, 1500);
+  });
+}
+function buildTihonBasement() {
+  const el = document.createElement("section");
+  el.className = "scene scene--tihon-basement";
+  el.innerHTML = `
+    <div class="tihon-basement__layer tihon-basement__layer--cap is-active" id="tihonBaseCap"></div>
+    <div class="tihon-basement__layer tihon-basement__layer--press"          id="tihonBasePress"></div>
+    <div class="tihon-basement__layer tihon-basement__layer--hands"          id="tihonBaseHands"></div>
+    <button class="tihon-basement__btn" id="tihonBaseBtn">ДАЛЕЕ</button>
+    <div class="tihon-subtitle" id="tihonSub"></div>
+  `;
+  return el;
+}
+
+export function playTihonScene0(onDone) {
+  const el = buildTihonBasement();
+  app.appendChild(el);
+  void el.offsetWidth;
+  el.classList.add("is-active");
+
+  const cap   = el.querySelector("#tihonBaseCap");
+  const press = el.querySelector("#tihonBasePress");
+  const hands = el.querySelector("#tihonBaseHands");
+  const btn   = el.querySelector("#tihonBaseBtn");
+  const sub   = el.querySelector("#tihonSub");
+
+  stopAllAmbient(0);
+  stopAllVoices();
+
+  after(1500, () => {
+    sub.textContent = "1941 год. Банки. Немцы.";
+    sub.classList.add("is-visible");
   });
 
-  const sub = document.createElement("div");
-  sub.className = "tihon-subtitle";
-  scene.appendChild(sub);
+  after(6000, () => {
+    cap.classList.remove("is-active");
+    press.classList.add("is-active");
+    sub.textContent = "Подвал. Тишина.";
+  });
 
-  const btn = document.createElement("button");
-  btn.className = "tihon-basement__btn";
-  btn.textContent = "ВЗЯТЬ ЛИСТОВКИ";
-  scene.appendChild(btn);
-  document.getElementById("app").appendChild(scene);
+  after(12000, () => {
+    press.classList.remove("is-active");
+    hands.classList.add("is-active");
+    sub.textContent = "Они пришли за ним.";
+  });
 
-  setTimeout(() => scene.classList.add("is-active"), 50);
+  after(18000, () => {
+    btn.classList.add("is-visible");
+  });
 
-  layers[0].classList.add("is-active");
-
-  setTimeout(() => {
-    typeText(sub, "1941 год. Байки. Немцы пришли.", 50, () => {
-      setTimeout(() => {
-        layers[0].classList.remove("is-active");
-        layers[1].classList.add("is-active");
-        typeText(sub, "Отец печатает листовки в подвале.", 50, () => {
-          setTimeout(() => {
-            layers[1].classList.remove("is-active");
-            layers[2].classList.add("is-active");
-            typeText(sub, "Тихон помогает. Ему девять.", 50, () => {
-              btn.classList.add("is-visible");
-            });
-          }, 2000);
-        });
-      }, 2000);
-    });
-  }, 500);
-
-  btn.onclick = () => {
-    scene.classList.remove("is-active");
+  btn.addEventListener("click", () => {
+    btn.classList.remove("is-visible");
+    btn.classList.add("is-gone");
+    sub.classList.remove("is-visible");
+    el.classList.remove("is-active");
     setTimeout(() => {
-      if (scene.parentNode) scene.parentNode.removeChild(scene);
-      callback();
+      el.remove();
+      onDone && onDone();
     }, 2000);
-  };
+  });
 }
 
 /* ============================================================

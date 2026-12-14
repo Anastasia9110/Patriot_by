@@ -1,5 +1,9 @@
 let timers = [];
-
+let session = 0;
+let ambientEpoch = 0;
+export function getSession() {
+  return session;
+}
 export function after(ms, fn) {
   const t = setTimeout(fn, ms);
   timers.push(t);
@@ -7,6 +11,8 @@ export function after(ms, fn) {
 }
 
 export function clearAll() {
+  session++;
+  ambientEpoch++; // если уже добавил прошлым шагом
   timers.forEach(clearTimeout);
   timers = [];            /* очищаем таймеры */
   stopAllAmbient(0);      /* мгновенно гасим фоны */
@@ -114,7 +120,9 @@ const ambientHandles = {};
 export async function startAmbient(key, src, volume = 0.3) {
   if (!soundOn) return;
   stopAmbient(key, 0);
+  const myEpoch = ambientEpoch;
   const buffer = await loadAudioBuffer(src);
+  if (myEpoch !== ambientEpoch) return; // успели выйти в меню
   if (!buffer) {
     console.warn(`❌ Фон [${key}] не загружен:`, src);
     return;
@@ -144,7 +152,9 @@ const onceHandles = new Set();
 
 export async function playOnce(key, src, volume = 0.3) {
   if (!soundOn) return null;
+  const mySession = session;
   const buffer = await loadAudioBuffer(src);
+  if (mySession !== session) return null; // вышли в меню
   if (!buffer) {
     console.warn(`❌ Разовый [${key}] не загружен:`, src);
     return null;

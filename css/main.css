@@ -4508,7 +4508,63 @@ body {
 .marat6-fade.is-active {
   opacity: 1;
 }
+/* ============================================================
+   ТИХОН — ЗАСТАВКА (КЕПКА + ИМЯ)
+   ============================================================ */
+.scene--tihon-name {
+  background: #050505;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+}
 
+/* Кепка */
+.tihon-name__accent {
+  width: clamp(150px, 20vw, 300px);
+  height: auto;
+  opacity: 0;
+  transform: scale(0.9);
+  transition: opacity 3s ease, transform 3s ease;
+  margin-bottom: 5vh;
+  filter: drop-shadow(0 0 30px rgba(232, 228, 214, 0.25));
+}
+.tihon-name__accent.is-visible {
+  opacity: 0.9;
+  transform: scale(1);
+}
+
+/* Буквы */
+.tihon-name__word {
+  display: flex;
+  gap: 0.5em;
+}
+.tihon-name__word span {
+  font-family: "Special Elite", "Neucha", serif;
+  font-size: clamp(2rem, 6vw, 4rem);
+  color: #e8e4d6;
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 1.5s ease, transform 1.5s ease;
+  text-shadow: 0 0 20px rgba(255, 255, 255, 0.3);
+}
+.tihon-name__word span.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Затемнение в конце */
+.tihon-name__fade {
+  position: absolute;
+  inset: 0;
+  background: #000;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 2s ease;
+}
+.tihon-name__fade.is-active {
+  opacity: 1;
+}
 /* ============================================================
    ТИХОН — СЦЕНА 0. ПОДВАЛ. ТИПОГРАФИЯ
    ============================================================ */
@@ -4575,7 +4631,59 @@ body {
   background: #fff;
   color: #000;
 }
+/* Стиль для обертки текста в сцене Тихона */
+.tihon-intro__text-wrapper {
+  position: absolute;
+  bottom: 10%; /* Расположение текста */
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100%;
+  text-align: center;
+  opacity: 0;
+  transition: opacity 1.5s ease-in-out;
+  background: transparent; /* Убираем серый фон */
+  pointer-events: none;
+}
 
+.tihon-intro__text-wrapper.is-visible {
+  opacity: 1;
+}
+
+/* Стиль для самого текста */
+.tihon-intro__text {
+  font-family: 'Cutive Mono', monospace; /* Или ваш шрифт */
+  font-size: 1.5rem;
+  letter-spacing: 0.15em; /* Разреженные буквы */
+  
+  /* Градиент от белого к прозрачному */
+  background: linear-gradient(90deg, #ffffff 0%, rgba(255, 255, 255, 0.2) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  
+  margin: 0;
+  display: inline-block;
+  opacity: 0;
+  transition: opacity 1s ease-in-out;
+}
+
+.tihon-intro__text.is-visible {
+  opacity: 1;
+}
+
+/* Стиль для кепки */
+.tihon-intro__cap {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  max-width: 60%; /* Чтобы кепка не была слишком огромной */
+  opacity: 0;
+  transition: opacity 1.5s ease-in-out;
+}
+
+.tihon-intro__cap.is-visible {
+  opacity: 1;
+}
 /* ============================================================
    ТИХОН — СЦЕНА 1. ПРОВАЛ. МАТЬ
    ============================================================ */
@@ -5130,3 +5238,7 @@ body {
 .tihon-subtitle.is-visible {
   opacity: 1;
 }
+.tihon-subtitle:not(:empty) {
+  opacity: 1;
+}
+

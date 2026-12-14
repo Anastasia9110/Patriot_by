@@ -667,3 +667,16 @@
 .about-item__tip a:hover {
   color: #fff;                 /* Подсветка при наведении */
 }
+/* ============================================================
+   ЗАСТАВКА ЗИНЫ — МОБИЛЬНАЯ ВЕРСИЯ
+   ============================================================ */
+@media (max-width: 700px) {
+  .story-start .story-start__word {
+    font-size: clamp(1.4rem, 7.5vw, 2.4rem);
+    letter-spacing: 0.3em;
+    text-indent: 0.3em;
+    white-space: normal;
+    padding: 0 4vw;
+    line-height: 1.3;
+  }
+}
